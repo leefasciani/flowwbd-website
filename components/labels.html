@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labels — FlowwBD Components</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="label.css" />
+  <style>
+    body {
+      background: var(--color-background-base);
+      padding: 32px;
+      margin: 0;
+      font-family: var(--font-family-body);
+    }
+
+    h2 {
+      color: var(--color-text-subtle);
+      font-size: var(--font-size-caption);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 32px 0 12px;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .row-label {
+      color: var(--color-text-subtle);
+      font-size: 10px;
+      font-family: var(--font-family-body);
+      font-weight: var(--font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      width: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Gold (Brand)</h2>
+  <div class="row">
+    <span class="row-label">LG</span>
+    <div class="label label--gold label--lg">
+      <p class="label__text">Floww for Investors</p>
+    </div>
+  </div>
+  <div class="row">
+    <span class="row-label">SM</span>
+    <div class="label label--gold label--sm">
+      <p class="label__text">Floww for Investors</p>
+    </div>
+  </div>
+
+  <h2>White (Base)</h2>
+  <div class="row">
+    <span class="row-label">LG</span>
+    <div class="label label--white label--lg">
+      <p class="label__text">Floww for Investors</p>
+    </div>
+  </div>
+  <div class="row">
+    <span class="row-label">SM</span>
+    <div class="label label--white label--sm">
+      <p class="label__text">Floww for Investors</p>
+    </div>
+  </div>
+
+</body>
+</html>

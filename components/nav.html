@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navigation — FlowwBD Components</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="button.css" />
+  <link rel="stylesheet" href="nav.css" />
+  <style>
+    body {
+      background: var(--color-background-base);
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px 0 64px;
+      font-family: var(--font-family-body);
+    }
+
+    /* Demo page content */
+    .demo-content {
+      max-width: 900px;
+      margin: 80px auto 0;
+      padding: 0 24px;
+      color: var(--color-text-subtle);
+      font-size: var(--font-size-body-md);
+      line-height: var(--line-height-body-md);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Desktop nav ──────────────────────────────────────── -->
+  <div class="nav-wrapper">
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <!-- Logo -->
+      <a class="nav__logo" href="/" aria-label="Floww home">
+        <svg width="100" height="16" aria-label="Floww"><use href="/icons.svg#logo-floww"/></svg>
+      </a>
+
+      <!-- Nav items -->
+      <div class="nav__items">
+        <a class="nav__item" href="#">Solutions</a>
+        <a class="nav__item" href="#">Who we serve</a>
+        <a class="nav__item" href="#">Platform</a>
+        <a class="nav__item" href="#">Company</a>
+        <a class="nav__item" href="#">Insights</a>
+      </div>
+
+      <!-- CTA -->
+      <a class="btn btn--primary btn--lg nav__cta" href="#">Apply Now</a>
+    </nav>
+
+    <!-- ── Mobile nav ──────────────────────────────────────── -->
+    <div class="nav-mobile-wrapper" id="mobile-nav" aria-expanded="false">
+      <div class="nav-mobile-bar">
+        <!-- Logo -->
+        <a class="nav__logo" href="/" aria-label="Floww home">
+          <svg width="100" height="16" aria-label="Floww"><use href="/icons.svg#logo-floww"/></svg>
+        </a>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <!-- Mobile CTA -->
+          <a class="btn btn--primary btn--md" href="#">Apply Now</a>
+
+          <!-- Hamburger toggle -->
+          <button
+            class="nav__toggle"
+            id="nav-toggle"
+            aria-controls="nav-drawer"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="nav__toggle-icon">
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer -->
+      <div class="nav__drawer" id="nav-drawer" role="menu">
+        <a class="nav__drawer-item" href="#" role="menuitem">Solutions</a>
+        <a class="nav__drawer-item" href="#" role="menuitem">Who we serve</a>
+        <a class="nav__drawer-item" href="#" role="menuitem">Platform</a>
+        <a class="nav__drawer-item" href="#" role="menuitem">Company</a>
+        <a class="nav__drawer-item" href="#" role="menuitem">Insights</a>
+        <div class="nav__drawer-divider"></div>
+        <a class="nav__drawer-item" href="#" role="menuitem" style="color: var(--color-text-primary);">Apply Now →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo page content -->
+  <div class="demo-content">
+    <p>Resize the window below 960px to see the mobile navigation.</p>
+  </div>
+
+  <script>
+    const toggle    = document.getElementById('nav-toggle');
+    const drawer    = document.getElementById('nav-drawer');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    function openNav() {
+      mobileNav.classList.add('is-open');
+      drawer.classList.add('is-open');
+      mobileNav.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeNav() {
+      mobileNav.classList.remove('is-open');
+      drawer.classList.remove('is-open');
+      mobileNav.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      drawer.classList.contains('is-open') ? closeNav() : openNav();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileNav.contains(e.target)) closeNav();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNav();
+    });
+  </script>
+
+</body>
+</html>

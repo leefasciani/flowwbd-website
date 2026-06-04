@@ -1,0 +1,100 @@
+/* ============================================================
+   Title / Divider Component
+   Variants: align (left | centre)
+             eyebrow (optional)
+             description (optional)
+             buttons (optional)
+   ============================================================ */
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 33px;
+  max-width: 1168px;
+  width: 100%;
+  padding: 88px 0 40px;
+  box-sizing: border-box;
+}
+
+/* ---- Alignment ---- */
+.title-block--left   { align-items: flex-start; }
+.title-block--centre { align-items: center; text-align: center; }
+
+/* ---- Text group ---- */
+.title-block__text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.title-block--centre .title-block__text { align-items: center; }
+.title-block--left   .title-block__text { align-items: flex-start; }
+
+/* ---- Eyebrow ---- */
+.title-block__eyebrow {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+/* ---- Title split (two stacked lines) ---- */
+.title-block__title {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-transform: uppercase;
+  font-size: var(--font-size-h4);      /* 40px */
+  line-height: var(--line-height-h4);  /* 36px */
+}
+
+/* Line 1 — italic, gold */
+.title-block__title-italic {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-medium);
+  font-style: italic;
+  color: var(--color-text-primary);
+  margin: 0 0 -4px;   /* tight overlap with line 2 */
+  line-height: var(--line-height-h4);
+}
+
+/* Line 2 — upright, white */
+.title-block__title-base {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  color: var(--color-text-base);
+  margin: 0;
+  line-height: var(--line-height-h4);
+}
+
+/* ---- Description ---- */
+.title-block__description {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-lg);      /* 20px */
+  line-height: var(--line-height-body-lg);  /* 28px */
+  color: var(--color-text-subtle);
+  max-width: 800px;
+  margin: 0;
+}
+
+/* ---- Button group ---- */
+.title-block__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.title-block--left .title-block__buttons {
+  justify-content: flex-start;
+}

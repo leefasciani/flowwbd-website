@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lead Capture — FlowwBD Components</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="button.css" />
+  <link rel="stylesheet" href="form.css" />
+  <style>
+    body {
+      background: var(--color-background-base);
+      padding: 40px;
+      margin: 0;
+      font-family: var(--font-family-body);
+    }
+    .section-label {
+      color: var(--color-text-subtle);
+      font-size: 10px;
+      font-weight: var(--font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0 0 8px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--color-border-subtle-2);
+      margin: 0 0 32px;
+    }
+    .form-wrap {
+      max-width: 648px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Desktop ─────────────────────────────────────── -->
+  <p class="section-label">Desktop</p>
+  <hr class="divider">
+
+  <div class="form-wrap">
+    <form class="lead-form" novalidate>
+
+      <!-- Row 1: two columns -->
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-field__label" for="first-name">First name</label>
+          <input class="form-field__input" id="first-name" type="text" placeholder="Jane" autocomplete="given-name" />
+        </div>
+        <div class="form-field">
+          <label class="form-field__label" for="last-name">Last name</label>
+          <input class="form-field__input" id="last-name" type="text" placeholder="Smith" autocomplete="family-name" />
+        </div>
+      </div>
+
+      <!-- Row 2: email -->
+      <div class="form-field">
+        <label class="form-field__label" for="email">Email address</label>
+        <input class="form-field__input" id="email" type="email" placeholder="jane@company.com" autocomplete="email" />
+      </div>
+
+      <!-- Row 3: company -->
+      <div class="form-field">
+        <label class="form-field__label" for="company">Company</label>
+        <input class="form-field__input" id="company" type="text" placeholder="Acme Capital" autocomplete="organization" />
+      </div>
+
+      <!-- Submit -->
+      <div class="form-submit">
+        <button class="btn btn--primary btn--xl" type="submit">Submit</button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- ── Mobile ──────────────────────────────────────── -->
+  <p class="section-label" style="margin-top:48px;">Mobile</p>
+  <hr class="divider">
+
+  <div class="form-wrap" style="max-width: 375px;">
+    <form class="lead-form" novalidate>
+
+      <div class="form-field">
+        <label class="form-field__label" for="m-first-name">First name</label>
+        <input class="form-field__input" id="m-first-name" type="text" placeholder="Jane" autocomplete="given-name" />
+      </div>
+
+      <div class="form-field">
+        <label class="form-field__label" for="m-last-name">Last name</label>
+        <input class="form-field__input" id="m-last-name" type="text" placeholder="Smith" autocomplete="family-name" />
+      </div>
+
+      <div class="form-field">
+        <label class="form-field__label" for="m-email">Email address</label>
+        <input class="form-field__input" id="m-email" type="email" placeholder="jane@company.com" autocomplete="email" />
+      </div>
+
+      <div class="form-field">
+        <label class="form-field__label" for="m-company">Company</label>
+        <input class="form-field__input" id="m-company" type="text" placeholder="Acme Capital" autocomplete="organization" />
+      </div>
+
+      <div class="form-submit">
+        <button class="btn btn--primary btn--xl" type="submit">Submit</button>
+      </div>
+
+    </form>
+  </div>
+
+</body>
+</html>

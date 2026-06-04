@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Title — FlowwBD Components</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="button.css" />
+  <link rel="stylesheet" href="title.css" />
+  <style>
+    body {
+      background: var(--color-background-base);
+      margin: 0;
+      padding: 0 40px;
+      font-family: var(--font-family-body);
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--color-border-subtle-2);
+      margin: 0;
+    }
+    .section-label {
+      color: var(--color-text-subtle);
+      font-size: 10px;
+      font-weight: var(--font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 24px 0 0;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Left, title only ─────────────────────────────── -->
+  <p class="section-label">Left — title only</p>
+  <div class="title-block title-block--left">
+    <div class="title-block__text">
+      <div class="title-block__title">
+        <p class="title-block__title-italic">This is a divider title</p>
+        <p class="title-block__title-base">This is heavier text</p>
+      </div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- ── Left, with eyebrow ───────────────────────────── -->
+  <p class="section-label">Left — with eyebrow</p>
+  <div class="title-block title-block--left">
+    <div class="title-block__text">
+      <p class="title-block__eyebrow">Eyebrow</p>
+      <div class="title-block__title">
+        <p class="title-block__title-italic">This is a divider title</p>
+        <p class="title-block__title-base">This is heavier text</p>
+      </div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- ── Left, with description ───────────────────────── -->
+  <p class="section-label">Left — with description</p>
+  <div class="title-block title-block--left">
+    <div class="title-block__text">
+      <div class="title-block__title">
+        <p class="title-block__title-italic">This is a divider title</p>
+        <p class="title-block__title-base">This is heavier text</p>
+      </div>
+      <p class="title-block__description">We're founder friendly, with transparent fees, no matter the scale of your business.</p>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- ── Left, eyebrow + description + buttons ────────── -->
+  <p class="section-label">Left — eyebrow + description + buttons</p>
+  <div class="title-block title-block--left">
+    <div class="title-block__text">
+      <p class="title-block__eyebrow">Eyebrow</p>
+      <div class="title-block__title">
+        <p class="title-block__title-italic">This is a divider title</p>
+        <p class="title-block__title-base">This is heavier text</p>
+      </div>
+      <p class="title-block__description">We're founder friendly, with transparent fees, no matter the scale of your business.</p>
+    </div>
+    <div class="title-block__buttons">
+      <a class="btn btn--primary btn--lg" href="#">Get Started</a>
+      <a class="btn btn--secondary btn--lg" href="#">Chat to us</a>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- ── Centre, title only ───────────────────────────── -->
+  <p class="section-label">Centre — title only</p>
+  <div class="title-block title-block--centre">
+    <div class="title-block__text">
+      <div class="title-block__title">
+        <p class="title-block__title-italic">This is a divider title</p>
+        <p class="title-block__title-base">This is heavier text</p>
+      </div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- ── Centre, with description ─────────────────────── -->
+  <p class="section-label">Centre — with description</p>
+  <div class="title-block title-block--centre">
+    <div class="title-block__text">
+      <div class="title-block__title">
+        <p class="title-block__title-italic">This is a divider title</p>
+        <p class="title-block__title-base">This is heavier text</p>
+      </div>
+      <p class="title-block__description">We're founder friendly, with transparent fees, no matter the scale of your business.</p>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- ── Centre, eyebrow + description + buttons ──────── -->
+  <p class="section-label">Centre — eyebrow + description + buttons</p>
+  <div class="title-block title-block--centre">
+    <div class="title-block__text">
+      <p class="title-block__eyebrow">Eyebrow</p>
+      <div class="title-block__title">
+        <p class="title-block__title-italic">This is a divider title</p>
+        <p class="title-block__title-base">This is heavier text</p>
+      </div>
+      <p class="title-block__description">We're founder friendly, with transparent fees, no matter the scale of your business.</p>
+    </div>
+    <div class="title-block__buttons">
+      <a class="btn btn--primary btn--lg" href="#">Get Started</a>
+      <a class="btn btn--secondary btn--lg" href="#">Chat to us</a>
+    </div>
+  </div>
+
+</body>
+</html>

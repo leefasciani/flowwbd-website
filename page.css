@@ -1,0 +1,326 @@
+/* ============================================================
+   Page-level layout styles
+   All component styles live in /components/*.css
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-background-base);
+  font-family: var(--font-family-body);
+  color: var(--color-text-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Centred content wrapper ---- */
+.container {
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+/* ---- Section spacing ---- */
+.section {
+  width: 100%;
+}
+
+.section + .section {
+  padding-top: 0;
+}
+
+/* ---- Vertical grid lines (decorative, desktop only) ---- */
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+.grid-lines::before,
+.grid-lines::after,
+.grid-lines span {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: var(--color-border-subtle-2);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 828px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 140px;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  z-index: 0;
+}
+
+/* Dark gradient overlay on top of the hero photo */
+.hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.82) 28%, rgba(0,0,0,0.20) 78%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1168px;
+  padding: 0 24px;
+}
+
+.hero__label {
+  margin-bottom: 24px;
+}
+
+.hero__title {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-medium);
+  font-size: clamp(68px, 5.7vw, 82px);
+  line-height: .8;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+  max-width: 720px;
+}
+
+.hero__title-light  { color: var(--color-text-base); }
+.hero__title-italic { color: var(--color-text-primary); font-style: italic; }
+
+.hero__description {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  color: var(--color-text-base);
+  max-width: 629px;
+  margin: 0 0 38px;
+}
+
+.hero__ctas {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Stats strip */
+.hero__strip {
+  position: absolute;
+  bottom: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1168px;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  z-index: 1;
+}
+
+.hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  max-width: 200px;
+}
+
+.hero__stat-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.hero__stat-value {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  color: var(--color-text-base);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.hero__stat-label {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-subtle);
+  margin: 0;
+}
+
+/* ============================================================
+   SECTION 01 — 3-col SM v2 cards
+   ============================================================ */
+.cards-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ============================================================
+   SECTION — 2×2 MD cards + tick list
+   ============================================================ */
+.cards-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.tick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tick-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  color: var(--color-text-base);
+}
+
+.tick-item__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-text-primary);
+}
+
+/* ============================================================
+   SECTION — Testimonial
+   ============================================================ */
+.testimonial {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.testimonial__quote {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-medium);
+  font-size: clamp(24px, 2.8vw, 40px);
+  line-height: 1.2;
+  color: var(--color-text-base);
+  margin: 0 0 32px;
+  font-style: italic;
+}
+
+.testimonial__author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.testimonial__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 99px;
+  background: var(--color-surface-default-base);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.testimonial__name {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  color: var(--color-text-base);
+  margin: 0;
+}
+
+.testimonial__role {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  color: var(--color-text-subtle);
+  margin: 0;
+}
+
+/* ============================================================
+   SECTION — Numbered steps
+   ============================================================ */
+.step-number {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-medium);
+  font-size: 96px;
+  line-height: 1;
+  color: var(--color-text-primary);
+  opacity: 0.4;
+  margin: 0 0 16px;
+}
+
+/* ============================================================
+   SECTION — Compare (2 cards + table)
+   ============================================================ */
+.compare-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.compare-layout .comp-table-wrap {
+  grid-column: 1 / -1;
+}
+
+/* ============================================================
+   SECTION — Lead capture (title left, form right)
+   ============================================================ */
+.lead-capture-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ============================================================
+   IMAGE PLACEHOLDERS
+   ============================================================ */
+.img-placeholder-1 { background: linear-gradient(135deg, #6b5de8 0%, #c06cda 50%, #e07a52 100%); }
+.img-placeholder-2 { background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%); }
+.img-placeholder-3 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%); }
+.img-placeholder-4 { background: linear-gradient(135deg, #2d1b69 0%, #11998e 100%); }
+.img-placeholder-5 { background: linear-gradient(135deg, #373b44 0%, #4286f4 100%); }
+.img-placeholder-6 { background: linear-gradient(135deg, #c94b4b 0%, #4b134f 100%); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 960px) {
+  .cards-3col { grid-template-columns: 1fr; }
+  .cards-2x2  { grid-template-columns: 1fr; }
+  .compare-layout { grid-template-columns: 1fr; }
+  .lead-capture-layout { grid-template-columns: 1fr; }
+  .hero__strip { display: none; }
+}
+
+@media (max-width: 640px) {
+  .hero { padding-top: 100px; min-height: 600px; }
+}

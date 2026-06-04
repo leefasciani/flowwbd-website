@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cards — FlowwBD Components</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="button.css" />
+  <link rel="stylesheet" href="card.css" />
+  <style>
+    body {
+      background: var(--color-background-base);
+      padding: 40px 24px 80px;
+      margin: 0;
+      font-family: var(--font-family-body);
+    }
+
+    .section-title {
+      color: var(--color-text-subtle);
+      font-size: 10px;
+      font-weight: var(--font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 48px 0 16px;
+    }
+    .section-title:first-of-type { margin-top: 0; }
+
+    /* Card row layouts */
+    .row {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .row--full { display: block; max-width: 1168px; }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden SVG sprites -->
+  <svg style="display:none">
+    <symbol id="icon-structure" viewBox="0 0 24 24" fill="none">
+      <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 16 16" fill="none">
+      <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- ═══════════════════════════════════════════════════════
+       XS — Vertical, No Image
+  ═══════════════════════════════════════════════════════ -->
+  <p class="section-title">XS — With background</p>
+  <div class="row">
+
+    <!-- XS with bg, no nav -->
+    <div class="card card--xs card--bg-subtle">
+      <div class="card__icon-row">
+        <span class="card__icon">
+          <svg width="32" height="32"><use href="/icons.svg#icon-structure"/></svg>
+        </span>
+      </div>
+      <div class="card__content">
+        <p class="card__title">This is a title. This is a title</p>
+        <p class="card__description">Turn dull spreadsheets into beautifully designed reports, allowing you to quickly view.</p>
+      </div>
+    </div>
+
+    <!-- XS with bg + chevron nav -->
+    <div class="card card--xs card--bg-subtle">
+      <div class="card__icon-row">
+        <span class="card__icon">
+          <svg width="32" height="32"><use href="/icons.svg#icon-structure"/></svg>
+        </span>
+        <span class="card__chevron">
+          <svg width="16" height="16"><use href="/icons.svg#icon-chevron-right-16"/></svg>
+        </span>
+      </div>
+      <div class="card__content">
+        <p class="card__title">This is a title. This is a title</p>
+        <p class="card__description">Turn dull spreadsheets into beautifully designed reports, allowing you to quickly view.</p>
+      </div>
+    </div>
+
+    <!-- XS with bg + button -->
+    <div class="card card--xs card--bg-subtle">
+      <div class="card__icon-row">
+        <span class="card__icon">
+          <svg width="32" height="32"><use href="/icons.svg#icon-structure"/></svg>
+        </span>
+      </div>
+      <div class="card__content">
+        <p class="card__title">This is a title. This is a title</p>
+        <p class="card__description">Turn dull spreadsheets into beautifully designed reports, allowing you to quickly view.</p>
+      </div>
+      <a class="btn btn--secondary btn--lg" href="#">Button</a>
+    </div>
+
+  </div>
+
+  <p class="section-title">XS — No background</p>
+  <div class="row">
+
+    <!-- XS no bg -->
+    <div class="card card--xs card--no-bg">
+      <div class="card__icon-row">
+        <span class="card__icon">
+          <svg width="32" height="32"><use href="/icons.svg#icon-structure"/></svg>
+        </span>
+      </div>
+      <div class="card__content">
+        <p class="card__title">This is a title. This is a title</p>
+        <p class="card__description">Turn dull spreadsheets into beautifully designed reports, allowing you to quickly view.</p>
+      </div>
+    </div>
+
+    <!-- XS no bg + chevron -->
+    <div class="card card--xs card--no-bg">
+      <div class="card__icon-row">
+        <span class="card__icon">
+          <svg width="32" height="32"><use href="/icons.svg#icon-structure"/></svg>
+        </span>
+        <span class="card__chevron">
+          <svg width="16" height="16"><use href="/icons.svg#icon-chevron-right-16"/></svg>
+        </span>
+      </div>
+      <div class="card__content">
+        <p class="card__title">This is a title. This is a title</p>
+        <p class="card__description">Turn dull spreadsheets into beautifully designed reports, allowing you to quickly view.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SM — Vertical, Image Leading
+  ═══════════════════════════════════════════════════════ -->
+  <p class="section-title">SM — Vertical, with image &amp; background</p>
+  <div class="row">
+    <div class="card card--vertical card--sm card--bg">
+      <div class="card__image">
+        <div class="card__image-placeholder"></div>
+      </div>
+      <div class="card__body">
+        <div class="card__text-block">
+          <div class="card__header">
+            <p class="card__eyebrow">Eyebrow</p>
+            <p class="card__title">This is a title</p>
+          </div>
+          <p class="card__description">Turn dull spreadsheets into beautifully designed reports, allowing you to quickly view.</p>
+        </div>
+      </div>
+      <div class="card__footer">
+        <a class="card__link" href="#">Learn more &nbsp;→</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SM v2 — Vertical, Image with radius, No card background
+  ═══════════════════════════════════════════════════════ -->
+  <p class="section-title">SM v2 — Vertical, image with radius, no background</p>
+  <div class="row">
+    <div class="card card--vertical card--sm-v2">
+      <div class="card__image">
+        <div class="card__image-placeholder"></div>
+      </div>
+      <div class="card__body">
+        <div class="card__text-block">
+          <div class="card__header">
+            <p class="card__eyebrow">Eyebrow</p>
+            <p class="card__title">This is a title</p>
+          </div>
+          <p class="card__description">Turn dull spreadsheets into beautifully designed reports, allowing you to quickly view.</p>
+        </div>
+      </div>
+      <div class="card__footer">
+        <a class="btn btn--secondary btn--lg" href="#">Button</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MD — Vertical, Image Leading
+  ═══════════════════════════════════════════════════════ -->
+  <p class="section-title">MD — Vertical, with image &amp; background</p>
+  <div class="row">
+    <div class="card card--vertical card--md card--bg">
+      <div class="card__image">
+        <div class="card__image-placeholder"></div>
+      </div>
+      <div class="card__body">
+        <div class="card__text-block">
+          <div class="card__header">
+            <p class="card__eyebrow">Eyebrow</p>
+            <p class="card__title">This is a title</p>
+          </div>
+          <p class="card__description">Turn dull spreadsheets into beautifully designed reports, allowing you to quickly view.</p>
+        </div>
+      </div>
+      <div class="card__footer">
+        <a class="card__link" href="#">Learn more &nbsp;→</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       LG — Horizontal, Image Trailing (text left, image right)
+  ═══════════════════════════════════════════════════════ -->
+  <p class="section-title">LG — Horizontal, image trailing (text left)</p>
+  <div class="row row--full">
+    <div class="card card--lg card--bg card--horizontal">
+      <!-- Text content -->
+      <div class="card__body">
+        <div class="card__text-block">
+          <div class="card__header">
+            <p class="card__eyebrow">Eyebrow</p>
+            <p class="card__title">This is a title</p>
+          </div>
+          <p class="card__description">Turn dull spreadsheets into beautifully designed reports, allowing you to quickly view.</p>
+        </div>
+        <div class="card__btn-group">
+          <a class="btn btn--primary btn--lg" href="#">Primary</a>
+          <a class="btn btn--secondary btn--lg" href="#">Secondary</a>
+        </div>
+      </div>
+      <!-- Image -->
+      <div class="card__image">
+        <div class="card__image-placeholder"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       LG — Horizontal, Image Leading (image left, text right)
+  ═══════════════════════════════════════════════════════ -->
+  <p class="section-title">LG — Horizontal, image leading (image left)</p>
+  <div class="row row--full">
+    <div class="card card--lg card--bg card--horizontal">
+      <!-- Image -->
+      <div class="card__image">
+        <div class="card__image-placeholder"></div>
+      </div>
+      <!-- Text content -->
+      <div class="card__body">
+        <div class="card__text-block">
+          <div class="card__header">
+            <p class="card__eyebrow">Eyebrow</p>
+            <p class="card__title">This is a title<br>Heavier text</p>
+          </div>
+          <p class="card__description">Turn dull spreadsheets into beautifully designed reports, allowing you to quickly view.</p>
+        </div>
+        <div class="card__btn-group">
+          <a class="btn btn--primary btn--lg" href="#">Primary</a>
+          <a class="btn btn--secondary btn--lg" href="#">Secondary</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+---
+/**
+ * Card component — FlowwBD design system
+ *
+ * Variants
+ * ─────────────────────────────────────────
+ * layout   : 'vertical' | 'horizontal'
+ * size     : 'lg' | 'md' | 'sm' | 'sm-v2' | 'xs'
+ * bg       : 'bg' | 'bg-subtle' | 'no-bg'
+ *
+ * Standard content (md / sm / sm-v2 / lg)
+ * ─────────────────────────────────────────
+ * image       : image URL
+ * imageAlt    : alt text for the image
+ * eyebrow     : small uppercase label above title
+ * title       : card heading — supports <em> for italic gold,
+ *               <em class="white"> for italic white
+ * description : body copy
+ * ctaLabel    : CTA text (omit to hide footer)
+ * ctaHref     : CTA link (default '#')
+ * ctaStyle    : 'link' | 'secondary' | 'primary' (default 'link')
+ *
+ * LG horizontal only
+ * ─────────────────────────────────────────
+ * imagePosition : 'leading' | 'trailing' (default 'trailing')
+ * buttons       : array of { label, href, style: 'primary'|'secondary' }
+ *
+ * XS only
+ * ─────────────────────────────────────────
+ * icon         : SVG symbol ID from /icons.svg (e.g. 'icon-structure')
+ * showChevron  : show a hoverable chevron on the right (default false)
+ */
+
+export interface CardButton {
+  label: string;
+  href:  string;
+  style: 'primary' | 'secondary';
+}
+
+export interface Props {
+  // Layout + size + bg
+  layout?        : 'vertical' | 'horizontal';
+  size?          : 'lg' | 'md' | 'sm' | 'sm-v2' | 'xs';
+  bg?            : 'bg' | 'bg-subtle' | 'no-bg';
+
+  // Content
+  image?         : string;
+  imageAlt?      : string;
+  eyebrow?       : string;
+  title?         : string;        // HTML allowed — use <em> for italic
+  description?   : string;
+
+  // CTA / footer
+  ctaLabel?      : string;
+  ctaHref?       : string;
+  ctaStyle?      : 'link' | 'primary' | 'secondary';
+
+  // LG horizontal
+  imagePosition? : 'leading' | 'trailing';
+  buttons?       : CardButton[];
+
+  // XS
+  icon?          : string;
+  showChevron?   : boolean;
+
+  // Escape hatch
+  class?         : string;
+}
+
+const {
+  layout        = 'vertical',
+  size          = 'md',
+  bg            = 'bg',
+  image,
+  imageAlt      = '',
+  eyebrow,
+  title,
+  description,
+  ctaLabel,
+  ctaHref       = '#',
+  ctaStyle      = 'link',
+  imagePosition = 'trailing',
+  buttons,
+  icon,
+  showChevron   = false,
+  class: className,
+} = Astro.props;
+
+// Build class list
+const classes = [
+  'card',
+  size !== 'sm-v2' ? `card--${layout}` : '',
+  `card--${size}`,
+  bg !== 'no-bg' ? `card--${bg}` : '',
+  className ?? '',
+].filter(Boolean).join(' ');
+
+const hasFooter   = !!ctaLabel;
+const hasImage    = !!image;
+const isXS        = size === 'xs';
+const isLG        = size === 'lg';
+const isSMV2      = size === 'sm-v2';
+const isHorizontal = layout === 'horizontal';
+
+// For LG horizontal: image goes left (leading) or right (trailing)
+const imageFirst  = isLG && imagePosition === 'leading';
+---
+
+<div class={classes}>
+
+  {/* ── XS: icon + text + optional chevron + optional button ── */}
+  {isXS && (
+    <>
+      {icon && (
+        <div class="card__icon-row">
+          <span class="card__icon">
+            <svg width="32" height="32">
+              <use href={`/icons.svg#${icon}`} />
+            </svg>
+          </span>
+          {showChevron && (
+            <span class="card__chevron">
+              <svg width="16" height="16">
+                <use href="/icons.svg#icon-chevron-right-16" />
+              </svg>
+            </span>
+          )}
+        </div>
+      )}
+
+      <div class="card__content">
+        {title && (
+          <p class="card__title" set:html={title} />
+        )}
+        {description && (
+          <p class="card__description">{description}</p>
+        )}
+      </div>
+
+      {ctaLabel && (
+        <a class={`btn btn--${ctaStyle} btn--lg`} href={ctaHref}>
+          {ctaLabel}
+        </a>
+      )}
+    </>
+  )}
+
+  {/* ── LG horizontal: image + text side by side ── */}
+  {isLG && (
+    <>
+      {imageFirst && hasImage && (
+        <div class="card__image">
+          <img src={image} alt={imageAlt} />
+        </div>
+      )}
+
+      <div class="card__body">
+        <div class="card__text-block">
+          {(eyebrow || title) && (
+            <div class="card__header">
+              {eyebrow && <p class="card__eyebrow">{eyebrow}</p>}
+              {title   && <p class="card__title" set:html={title} />}
+            </div>
+          )}
+          {description && (
+            <p class="card__description">{description}</p>
+          )}
+        </div>
+
+        {buttons && buttons.length > 0 && (
+          <div class="card__btn-group">
+            {buttons.map(b => (
+              <a class={`btn btn--${b.style} btn--lg`} href={b.href}>
+                {b.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {!imageFirst && hasImage && (
+        <div class="card__image">
+          <img src={image} alt={imageAlt} />
+        </div>
+      )}
+    </>
+  )}
+
+  {/* ── SM v2: image with own border-radius, no card bg ── */}
+  {isSMV2 && (
+    <>
+      {hasImage && (
+        <div class="card__image">
+          <img src={image} alt={imageAlt} />
+        </div>
+      )}
+
+      <div class="card__body">
+        <div class="card__text-block">
+          {(eyebrow || title) && (
+            <div class="card__header">
+              {eyebrow && <p class="card__eyebrow">{eyebrow}</p>}
+              {title   && <p class="card__title" set:html={title} />}
+            </div>
+          )}
+          {description && (
+            <p class="card__description">{description}</p>
+          )}
+        </div>
+      </div>
+
+      {hasFooter && (
+        <div class="card__footer" style="border-top:none;padding-top:16px;">
+          {ctaStyle === 'link'
+            ? <a class="card__link" href={ctaHref}>{ctaLabel}</a>
+            : <a class={`btn btn--${ctaStyle} btn--lg`} href={ctaHref}>{ctaLabel}</a>
+          }
+        </div>
+      )}
+    </>
+  )}
+
+  {/* ── MD / SM vertical ── */}
+  {!isXS && !isLG && !isSMV2 && (
+    <>
+      {hasImage && (
+        <div class="card__image">
+          <img src={image} alt={imageAlt} />
+        </div>
+      )}
+
+      <div class="card__body">
+        <div class="card__text-block">
+          {(eyebrow || title) && (
+            <div class="card__header">
+              {eyebrow && <p class="card__eyebrow">{eyebrow}</p>}
+              {title   && <p class="card__title" set:html={title} />}
+            </div>
+          )}
+          {description && (
+            <p class="card__description">{description}</p>
+          )}
+        </div>
+      </div>
+
+      {hasFooter && (
+        <div class="card__footer">
+          {ctaStyle === 'link'
+            ? <a class="card__link" href={ctaHref}>{ctaLabel}</a>
+            : <a class={`btn btn--${ctaStyle} btn--lg`} href={ctaHref}>{ctaLabel}</a>
+          }
+        </div>
+      )}
+    </>
+  )}
+
+  {/* Slot for fully custom content */}
+  <slot />
+
+</div>

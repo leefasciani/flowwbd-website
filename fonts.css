@@ -1,0 +1,22 @@
+/* ============================================================
+   F37 Wicklow Trial — self-hosted font declarations
+   Only the weights used by the design system are loaded.
+   ============================================================ */
+
+@font-face {
+  font-family: 'F37 Wicklow Trial';
+  src: url('/fonts/F37WicklowTrial-Medium.woff2') format('woff2'),
+       url('/fonts/F37WicklowTrial-Medium.woff')  format('woff');
+  font-weight: 500;
+  font-style:  normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'F37 Wicklow Trial';
+  src: url('/fonts/F37WicklowTrial-MediumItalic.woff2') format('woff2'),
+       url('/fonts/F37WicklowTrial-MediumItalic.woff')  format('woff');
+  font-weight: 500;
+  font-style:  italic;
+  font-display: swap;
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group Card — FlowwBD Components</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="button.css" />
+  <link rel="stylesheet" href="group-card.css" />
+  <style>
+    body { background: var(--color-background-base); padding: 40px; margin: 0; font-family: var(--font-family-body); }
+  </style>
+</head>
+<body>
+
+<div class="group-card">
+
+  <!-- ── Left: title + description + accordion ── -->
+  <div class="group-card__content">
+
+    <div class="group-card__header">
+      <div class="group-card__title">
+        <p class="group-card__title-italic">Infrastructure Built</p>
+        <p class="group-card__title-base">for the Long Term.</p>
+      </div>
+    </div>
+
+    <p class="group-card__description">PONT Capital is backed by FlowwMarkets. A regulated entity with FCA authorisation and FINRA registration. Part of a broader group built for global capital markets.</p>
+
+    <div class="group-card__propositions">
+
+      <!-- Evermark -->
+      <div class="group-prop">
+        <button class="group-prop__trigger" aria-expanded="false" onclick="toggleProp(this)">
+          <span class="group-prop__label">
+            <strong>Evermark</strong> –&nbsp;<span class="group-prop__category">BD Sponsorship</span>
+          </span>
+          <svg class="group-prop__icon" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="group-prop__body">
+          <div class="group-prop__body-inner">
+            <p>Evermark is the broker-dealer sponsorship platform of the Floww group. It gives independent capital markets professionals — registered reps, boutique IBs, and cross-border firms — the FINRA and FCA registration they need to legally raise capital and receive placement fees, without building their own BD from scratch.</p>
+            <div class="group-prop__links">
+              <a class="group-prop__link" href="#">Apply for membership →</a>
+              <a class="group-prop__link" href="#">How BD sponsorship works →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floww.io -->
+      <div class="group-prop">
+        <button class="group-prop__trigger" aria-expanded="false" onclick="toggleProp(this)">
+          <span class="group-prop__label">
+            <strong>Floww.io</strong> –&nbsp;<span class="group-prop__category">Infrastructure &amp; Technology</span>
+          </span>
+          <svg class="group-prop__icon" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="group-prop__body">
+          <div class="group-prop__body-inner">
+            <p>Floww.io provides the technology layer that powers the entire group — FlowwOS deal rooms, the investor mobile app, engagement analytics, automated compliance workflows, fund licensing, and SPV structuring. It's the institutional-grade infrastructure that replaces the patchwork of PDFs, spreadsheets, and manual processes most firms still rely on.</p>
+            <div class="group-prop__links">
+              <a class="group-prop__link" href="#">Explore FlowwOS →</a>
+              <a class="group-prop__link" href="#">Fund &amp; SPV structuring →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FlowwMarkets -->
+      <div class="group-prop">
+        <button class="group-prop__trigger" aria-expanded="false" onclick="toggleProp(this)">
+          <span class="group-prop__label">
+            <strong>FlowwMarkets</strong> –&nbsp;<span class="group-prop__category">Regulatory foundation</span>
+          </span>
+          <svg class="group-prop__icon" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="group-prop__body">
+          <div class="group-prop__body-inner">
+            <p>FlowwMarkets is the regulated entity that sits beneath the entire group. FCA-authorised in the United Kingdom and FINRA-registered in the United States, it provides the legal and regulatory spine that makes cross-border capital markets activity possible under a single sponsorship arrangement.</p>
+            <div class="group-prop__links">
+              <a class="group-prop__link" href="#">Regulatory status →</a>
+              <a class="group-prop__link" href="#">FINRA BrokerCheck →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Right: logo diamond visual ── -->
+  <div class="group-card__visual">
+    <div class="diamond-grid">
+
+      <div class="diamond-tile diamond-tile--top-left">
+        <div class="diamond-tile__inner">
+          <img src="/images/img_Logo_logo.png" alt="EverMark" />
+        </div>
+      </div>
+
+      <div class="diamond-tile diamond-tile--top-right">
+        <div class="diamond-tile__inner">
+          <img src="/images/img_Floww_logo.png" alt="Floww" />
+        </div>
+      </div>
+
+      <div class="diamond-tile diamond-tile--bottom">
+        <div class="diamond-tile__inner">
+          <img src="/images/img_FlowwMarkets_logo.png" alt="FlowwMarkets" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggleProp(btn) {
+    const prop   = btn.closest('.group-prop');
+    const isOpen = prop.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', isOpen);
+  }
+</script>
+
+</body>
+</html>

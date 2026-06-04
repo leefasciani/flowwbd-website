@@ -1,0 +1,446 @@
+/* ============================================================
+   Card Component
+   Layout  : vertical | horizontal
+   Size    : lg | md | sm | sm-v2 | xs
+   Image   : leading | trailing | none
+   BG      : card--bg | card--bg-subtle | card--no-bg
+   ============================================================ */
+
+/* ---- Base ---- */
+.card {
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  backdrop-filter: blur(var(--bg-blur));
+  -webkit-backdrop-filter: blur(var(--bg-blur));
+  box-sizing: border-box;
+}
+
+/* ---- Layout ---- */
+.card--vertical   { flex-direction: column; }
+.card--horizontal { flex-direction: row; align-items: stretch; }
+
+/* ---- Background variants ---- */
+.card--bg {
+  background: var(--color-surface-default-base);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.card--bg-subtle {
+  background: var(--color-surface-default-subtle);
+  border: 1px solid var(--color-border-subtle);
+}
+
+/* no-bg = transparent, no border */
+
+/* ---- Size & radius ---- */
+
+/* LG — full-width horizontal hero */
+.card--lg {
+  border-radius: 16px;
+  min-height: 480px;
+  width: 100%;
+}
+
+/* MD — large vertical */
+.card--md {
+  border-radius: 24px;
+  width: 100%;
+  max-width: 567px;
+  min-height: 633px;
+}
+
+/* SM — medium vertical */
+.card--sm {
+  border-radius: 16px;
+  width: 100%;
+  max-width: 380px;
+  min-height: 637px;
+}
+
+/* SM v2 — no card bg, image has own radius */
+.card--sm-v2 {
+  width: 100%;
+  max-width: 380px;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  gap: 0;
+}
+
+/* XS — compact, icon-led, no image */
+.card--xs {
+  border-radius: 8px;
+  width: 100%;
+  max-width: 390px;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  justify-content: space-between;
+}
+
+/* XS content fills remaining space, pushing any trailing button to bottom */
+.card--xs .card__content {
+  flex: 1;
+}
+
+.card--xs.card--no-bg {
+  padding: 0 32px 24px 0;
+}
+
+/* ---- Image slot ---- */
+.card__image {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.card__image img,
+.card__image .card__image-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Placeholder gradient (replace with real <img>) */
+.card__image-placeholder {
+  background: linear-gradient(135deg, #7c6de8 0%, #a76fda 40%, #e07a52 100%);
+}
+
+/* Vertical image — 16:9 aspect ratio */
+.card--md .card__image {
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.card--sm .card__image {
+  height: 282px;
+  flex: 0 0 282px;
+  width: 100%;
+}
+
+.card--sm-v2 .card__image {
+  height: 282px;
+  flex: 0 0 282px;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Horizontal image — 50% */
+.card--lg .card__image {
+  flex: 0 0 50%;
+  min-height: 480px;
+  align-self: stretch;
+}
+
+/* ---- Body (text area wrapper) ---- */
+.card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* LG horizontal: 50/50 content column */
+.card--lg .card__body {
+  flex: 0 0 50%;
+  padding: 48px;
+  min-height: 480px;
+  box-sizing: border-box;
+  justify-content: space-between;
+}
+
+/* MD vertical: grows to fill space, pushing footer to bottom */
+.card--md .card__body {
+  flex: 1 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* SM / SM v2 vertical */
+.card--sm   .card__body { flex: 1; min-width: 0; width: 100%; }
+.card--sm-v2 .card__body { flex: 1; min-width: 0; width: 100%; }
+
+/* ---- Text block (inside body) ---- */
+.card__text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.card--md .card__text-block   { padding: 32px; box-sizing: border-box; width: 100%; flex: 1; }
+.card--sm .card__text-block   { padding: 24px; box-sizing: border-box; width: 100%; }
+.card--sm-v2 .card__text-block { padding: 24px 0; box-sizing: border-box; width: 100%; }
+
+/* ---- Header (eyebrow + title) ---- */
+.card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* ---- Eyebrow ---- */
+.card__eyebrow {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+/* ---- Title ---- */
+.card__title {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-h4);      /* 40px */
+  line-height: var(--line-height-h4);  /* 36px */
+  color: var(--color-text-base);
+  text-transform: uppercase;
+  margin: 0;
+  width: 100%;
+}
+
+/* Italic highlight — always italic, gold by default */
+.card__title em {
+  font-style: italic;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-display);
+}
+
+/* White variant — <em class="white"> */
+.card__title em.white {
+  color: var(--color-text-base);
+}
+
+/* XS uses body size */
+.card--xs .card__title {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  font-weight: var(--font-weight-medium);
+  text-transform: none;
+}
+
+/* ---- Description ---- */
+.card__description {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  color: var(--color-text-subtle);
+  margin: 0;
+}
+
+/* XS: description is inline, not in a content wrapper */
+.card--xs .card__description {
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+}
+
+/* ---- Footer ---- */
+.card__footer {
+  border-top: 1px solid var(--color-border-base);
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.card--md .card__footer   { padding: 24px 24px; }
+.card--sm .card__footer   { padding: 24px; }
+.card--sm-v2 .card__footer { padding: 24px 0; }
+
+/* No footer border for LG (buttons inline) */
+.card--lg .card__footer {
+  border-top: none;
+  padding: 0;
+}
+
+/* ---- Link CTA ("Learn more →") ---- */
+.card__link {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  color: var(--color-text-base);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.card__link:hover { opacity: 0.75; }
+
+/* ---- Button group ---- */
+.card__btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ---- XS icon slot ---- */
+.card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: var(--color-icon-base);
+}
+
+.card__icon svg { display: block; }
+
+/* Icon row (icon + optional chevron) */
+.card__icon-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.card__icon-row .card__icon { flex: 0 0 auto; }
+
+.card__chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 99px;
+  color: var(--color-icon-subtle);
+  flex-shrink: 0;
+  margin-left: auto;              /* push to right edge */
+  transition: background 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+.card__chevron:hover {
+  background: var(--color-surface-default-base);
+  color: var(--color-icon-base);
+}
+
+/* ============================================================
+   Compare Card
+   Structure: picto + category + value (H3) + description + label footer
+   ============================================================ */
+
+/* Default: subtle background */
+.card--compare {
+  border-radius: 24px;
+  width: 100%;
+  max-width: 373px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  background: var(--color-surface-default-subtle);
+  border: 1px solid var(--color-border-subtle);
+  backdrop-filter: blur(var(--bg-blur));
+  -webkit-backdrop-filter: blur(var(--bg-blur));
+}
+
+/* Background variants */
+.card--compare.card--compare-base   { background: var(--color-surface-default-base); }
+.card--compare.card--compare-subtle { background: var(--color-surface-default-subtle); }
+
+/* Inner content pane — fills full card height, footer stays at bottom */
+.card__compare-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.card__compare-text {
+  flex: 1;
+}
+
+/* Text block */
+.card__compare-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Header: icon + category */
+.card__compare-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Picto icon (48×48) */
+.card__picto {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__picto svg { display: block; }
+
+/* Category name — gold, body size */
+.card__category {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* Value — display H3, large */
+.card__value {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-h3);       /* 52px */
+  line-height: var(--line-height-h3);   /* 40px */
+  color: var(--color-text-base);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Description — subtle, multiline */
+.card__compare-description {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  color: var(--color-text-subtle);
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* Footer — holds the label tag */
+.card__compare-footer {
+  padding: 24px 40px;
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ---- XS content (icon + text combined) ---- */
+.card--xs .card__content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+}

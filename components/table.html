@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Table — FlowwBD Components</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="table.css" />
+  <style>
+    body {
+      background: var(--color-background-base);
+      padding: 40px;
+      margin: 0;
+      font-family: var(--font-family-body);
+    }
+    .section-label {
+      color: var(--color-text-subtle);
+      font-size: 10px;
+      font-weight: var(--font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0 0 24px;
+    }
+    .table-wrap {
+      max-width: 798px;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="section-label">Comparison Table</p>
+
+  <div class="table-wrap">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th class="col-label" scope="col"></th>
+          <th class="col-value" scope="col">Your Own BD</th>
+          <th class="col-value" scope="col">Pont Affiliate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-label">Gross placement fee (6%)</td>
+          <td class="col-value">$300,000</td>
+          <td class="col-value">$300,000</td>
+        </tr>
+        <tr>
+          <td class="col-label">Compliance staff, FINRA fees, E&amp;O, audit, tech</td>
+          <td class="col-value">–$280,000</td>
+          <td class="col-value">$0</td>
+        </tr>
+        <tr>
+          <td class="col-label">Pont subscription + fee share</td>
+          <td class="col-value">–</td>
+          <td class="col-value">–$47,220</td>
+        </tr>
+        <tr class="row--total">
+          <td class="col-label">Net to you</td>
+          <td class="col-value">~$20,000</td>
+          <td class="col-value">~$253,000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

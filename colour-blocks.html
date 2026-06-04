@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Background Scale — FlowwBD</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    body {
+      background: var(--color-background-base);
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 24px;
+      margin: 0;
+    }
+
+    .colour-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .colour-block {
+      width: 160px;
+      height: 80px;
+      border-radius: var(--radius-base);
+      padding: 8px;
+      box-sizing: border-box;
+    }
+
+    .colour-block--up-2   { background: var(--color-background-up-2); }
+    .colour-block--up-1   { background: var(--color-background-up-1); }
+    .colour-block--base   { background: var(--color-background-base); }
+    .colour-block--down-1 { background: var(--color-background-down-1); }
+
+    .colour-block__label {
+      font-family: var(--font-family-body);
+      font-size: var(--font-size-caption);
+      font-weight: var(--font-weight-regular);
+      line-height: var(--line-height-caption);
+      color: var(--color-icon-base);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="colour-blocks">
+    <div class="colour-block colour-block--up-2">
+      <p class="colour-block__label">Up 2</p>
+    </div>
+    <div class="colour-block colour-block--up-1">
+      <p class="colour-block__label">Up 1</p>
+    </div>
+    <div class="colour-block colour-block--base">
+      <p class="colour-block__label">Base</p>
+    </div>
+    <div class="colour-block colour-block--down-1">
+      <p class="colour-block__label">Down 1</p>
+    </div>
+  </div>
+</body>
+</html>

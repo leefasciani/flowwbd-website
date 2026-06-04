@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Icon Library — FlowwBD</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    body { background: var(--color-background-base); padding: 40px; margin: 0; font-family: var(--font-family-body); }
+
+    h2 {
+      font-family: var(--font-family-body);
+      font-weight: var(--font-weight-medium);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-subtle);
+      margin: 40px 0 16px;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    .icon-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--color-surface-default-subtle);
+      border: 1px solid var(--color-border-subtle-2);
+      min-width: 80px;
+      cursor: default;
+      transition: background 0.15s;
+    }
+    .icon-item:hover { background: var(--color-surface-default-base); }
+
+    .icon-item svg { color: var(--color-icon-base); display: block; }
+    .icon-item span {
+      font-size: 9px;
+      color: var(--color-text-subtle);
+      text-align: center;
+      max-width: 80px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    /* Logo strip */
+    .logo-strip {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 16px;
+      background: var(--color-surface-default-subtle);
+      border-radius: 8px;
+      border: 1px solid var(--color-border-subtle-2);
+    }
+    .logo-strip svg { color: var(--color-text-base); }
+    .logo-strip .on-dark { background: var(--color-background-down-1); padding: 12px 20px; border-radius: 6px; }
+
+    .usage-block {
+      background: var(--color-surface-default-subtle);
+      border: 1px solid var(--color-border-subtle-2);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-top: 12px;
+    }
+    .usage-block code {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--color-text-primary);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Inline the sprite -->
+<div style="display:none" id="svg-sprite"></div>
+<script>
+  fetch('/icons.svg').then(r=>r.text()).then(html=>{
+    document.getElementById('svg-sprite').innerHTML = html;
+  });
+</script>
+
+<h2>Logo</h2>
+<div class="logo-strip">
+  <span class="on-dark">
+    <svg width="124" height="20"><use href="/icons.svg#logo-floww"/></svg>
+  </span>
+</div>
+
+<div class="usage-block">
+  <code>&lt;svg width="90" height="14"&gt;&lt;use href="/icons.svg#logo-floww"/&gt;&lt;/svg&gt;</code>
+</div>
+
+<h2>UI Icons — 24×24</h2>
+<div class="icon-grid" id="ui-icons"></div>
+
+<h2>Picto Icons — 32×32</h2>
+<div class="icon-grid" id="picto-icons"></div>
+
+<h2>Social Icons — 24×24</h2>
+<div class="icon-grid" id="social-icons"></div>
+
+<h2>Navigation & Utility</h2>
+<div class="icon-grid" id="nav-icons"></div>
+
+<div class="usage-block" style="margin-top:32px;">
+  <p style="color:var(--color-text-subtle);font-size:12px;margin:0 0 8px;">Usage — link to sprite file (recommended):</p>
+  <code>&lt;svg width="24" height="24"&gt;&lt;use href="/icons.svg#icon-structure"/&gt;&lt;/svg&gt;</code><br><br>
+  <p style="color:var(--color-text-subtle);font-size:12px;margin:8px 0;">Or inline the sprite file at the top of &lt;body&gt; for same-document references.</p>
+  <p style="color:var(--color-text-subtle);font-size:12px;margin:8px 0 0;">All icons use <code>currentColor</code> — set colour via CSS <code>color</code> property.</p>
+</div>
+
+<script>
+const uiIcons = [
+  ['icon-menu','Menu'],
+  ['icon-globally-tradeable','Global Security'],
+  ['icon-redemption','Redemption'],
+  ['icon-investor-protection','Investor Protection'],
+  ['icon-voting-rights','Voting Rights'],
+  ['icon-secure-data','Secure Data'],
+  ['icon-investment-bank','Investment Bank'],
+  ['icon-founder','Founder'],
+  ['icon-vc','VC'],
+  ['icon-investor','Investor'],
+  ['icon-angel-syndicate','Angel Syndicate'],
+  ['icon-startup-spotlight','Startup Spotlight'],
+  ['icon-tax-efficiency','Tax Efficiency'],
+  ['icon-structure','Structure'],
+  ['icon-network-privacy','Network Privacy'],
+  ['icon-corporate-finance','Corporate Finance'],
+  ['icon-volume','Volume'],
+  ['icon-mute','Mute'],
+  ['icon-fullscreen','Fullscreen'],
+  ['icon-no-fullscreen','No Fullscreen'],
+  ['icon-play','Play'],
+  ['icon-umbrella','Umbrella'],
+  ['icon-faster','Faster'],
+  ['icon-onboarding','Onboarding'],
+];
+
+const pictoIcons = [
+  ['picto-perfect-fund-structure','Perfect Fund Structure'],
+  ['picto-hassle-free','Hassle Free'],
+  ['picto-grow-syndicate-2','Grow Syndicate 2'],
+  ['picto-grow-syndicate','Grow Syndicate'],
+  ['picto-delight','Delight'],
+  ['picto-dealflow','Dealflow'],
+  ['picto-portfolio-monitor','Portfolio Monitor'],
+  ['picto-expert-team','Expert Team'],
+  ['picto-platform','Platform'],
+  ['picto-structure','Structure'],
+  ['picto-liquidity','Liquidity'],
+  ['picto-secondaries','Secondaries'],
+  ['picto-voting-rights','Voting Rights'],
+  ['picto-investment-firm','Investment Firm'],
+  ['picto-fintech-firm','FinTech Firm'],
+  ['picto-defi','DeFi'],
+  ['picto-data-driven-firm','Data Driven'],
+  ['picto-global-transactions','Global Transactions'],
+  ['picto-protection','Protection'],
+  ['picto-redemption','Redemption'],
+  ['picto-approval','Approval'],
+  ['picto-partner','Partner'],
+  ['picto-compliant-by-design','Compliant by Design'],
+  ['picto-tracking','Tracking'],
+  ['picto-milestones','Milestones'],
+  ['picto-2-4-weeks','2–4 Weeks'],
+  ['picto-48-hours','48 Hours'],
+];
+
+const socialIcons = [
+  ['icon-linkedin','LinkedIn'],
+  ['icon-x-twitter','X / Twitter'],
+  ['icon-facebook','Facebook'],
+  ['icon-instagram','Instagram'],
+];
+
+const navIcons = [
+  ['icon-chevron-right-24','Chevron Right 24'],
+  ['icon-chevron-left-24','Chevron Left 24'],
+  ['icon-chevron-down-24','Chevron Down 24'],
+  ['icon-chevron-up-24','Chevron Up 24'],
+  ['icon-chevron-right-16','Chevron Right 16'],
+  ['icon-chevron-left-16','Chevron Left 16'],
+  ['icon-chevron-down-16','Chevron Down 16'],
+  ['icon-plus','Plus 16'],
+  ['icon-close','Close 16'],
+  ['icon-external-link','External Link 16'],
+];
+
+function renderIcons(containerId, list, size) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = list.map(([id, label]) => `
+    <div class="icon-item" title="#${id}">
+      <svg width="${size}" height="${size}"><use href="/icons.svg#${id}"/></svg>
+      <span>${label}</span>
+    </div>
+  `).join('');
+}
+
+renderIcons('ui-icons', uiIcons, 24);
+renderIcons('picto-icons', pictoIcons, 32);
+renderIcons('social-icons', socialIcons, 24);
+renderIcons('nav-icons', navIcons, 24);
+</script>
+
+</body>
+</html>

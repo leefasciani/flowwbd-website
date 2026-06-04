@@ -1,0 +1,85 @@
+/* ============================================================
+   Q&A / Accordion Component
+   ============================================================ */
+
+.qa-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 766px;
+  border-top: 1px solid var(--color-border-base);
+}
+
+/* ---- Single item ---- */
+.qa-item {
+  border-bottom: 1px solid var(--color-border-base);
+  width: 100%;
+}
+
+/* ---- Header row (trigger) ---- */
+.qa-item__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 16px 16px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+/* ---- Question text ---- */
+.qa-item__question {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-body-lg);      /* 20px */
+  line-height: var(--line-height-body-lg);  /* 28px */
+  color: var(--color-text-base);
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Chevron icon ---- */
+.qa-item__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--color-icon-base);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.qa-item.is-open .qa-item__icon {
+  transform: rotate(180deg);
+}
+
+/* ---- Answer panel ---- */
+.qa-item__answer {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity   0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              padding   0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0;
+}
+
+.qa-item.is-open .qa-item__answer {
+  max-height: 600px;
+  opacity: 1;
+  padding-bottom: 32px;
+}
+
+.qa-item__answer p {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-md);      /* 16px */
+  line-height: var(--line-height-body-md);  /* 24px */
+  color: var(--color-text-subtle);
+  margin: 0;
+}

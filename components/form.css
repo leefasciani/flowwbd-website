@@ -1,0 +1,102 @@
+/* ============================================================
+   Form & Input Components
+   ============================================================ */
+
+/* ---- Form container ---- */
+.lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 0;
+  box-sizing: border-box;
+}
+
+/* ---- 2-column grid row (desktop) ---- */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+/* ---- Single field group (label + input) ---- */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  backdrop-filter: blur(var(--bg-blur));
+  -webkit-backdrop-filter: blur(var(--bg-blur));
+}
+
+/* ---- Label ---- */
+.form-field__label {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-body-sm);      /* 14px */
+  line-height: var(--line-height-body-sm);  /* 20px */
+  color: var(--color-text-base);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Input ---- */
+.form-field__input {
+  display: flex;
+  align-items: center;
+  gap: var(--input-gap);                              /* 8px */
+  min-height: var(--input-height);                    /* 48px */
+  padding: var(--input-py) var(--input-px);           /* 4px 12px */
+  background: var(--color-surface-default-base);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-base);                  /* 4px */
+  box-sizing: border-box;
+  width: 100%;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-body-md);                /* 16px */
+  line-height: var(--line-height-body-md);            /* 24px */
+  color: var(--color-text-base);
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Placeholder */
+.form-field__input::placeholder {
+  color: var(--color-icon-subtle);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Focus */
+.form-field__input:focus {
+  border-color: var(--color-border-brand-base);
+  background: var(--color-surface-default-base);
+}
+
+/* Hover */
+.form-field__input:hover:not(:focus) {
+  border-color: var(--color-border-base);
+}
+
+/* ---- Submit row ---- */
+.form-submit {
+  width: 100%;
+  padding: 12px 0;
+  box-sizing: border-box;
+}
+
+.form-submit .btn {
+  width: 100%;
+}
+
+/* ---- Responsive: collapse to single column ---- */
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

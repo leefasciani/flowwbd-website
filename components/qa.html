@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q&A — FlowwBD Components</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="qa.css" />
+  <style>
+    body {
+      background: var(--color-background-base);
+      padding: 40px 40px 80px;
+      margin: 0;
+      font-family: var(--font-family-body);
+    }
+    .section-label {
+      color: var(--color-text-subtle);
+      font-size: 10px;
+      font-weight: var(--font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0 0 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Inline SVG sprite -->
+  <svg style="display:none">
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none">
+      <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <p class="section-label">Q&amp;A</p>
+
+  <div class="qa-list" role="list">
+
+    <div class="qa-item" role="listitem">
+      <button class="qa-item__header" aria-expanded="false" onclick="toggleQA(this)">
+        <span class="qa-item__question">How many connections can I make?</span>
+        <span class="qa-item__icon" aria-hidden="true">
+          <svg width="24" height="24"><use href="/icons.svg#icon-chevron-down-24"/></svg>
+        </span>
+      </button>
+      <div class="qa-item__answer" role="region">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      </div>
+    </div>
+
+    <div class="qa-item" role="listitem">
+      <button class="qa-item__header" aria-expanded="false" onclick="toggleQA(this)">
+        <span class="qa-item__question">What does the onboarding process look like?</span>
+        <span class="qa-item__icon" aria-hidden="true">
+          <svg width="24" height="24"><use href="/icons.svg#icon-chevron-down-24"/></svg>
+        </span>
+      </button>
+      <div class="qa-item__answer" role="region">
+        <p>Onboarding is streamlined and fully guided. Once you sign up, you'll be assigned a dedicated account manager who will walk you through the initial setup, integrations, and any compliance requirements relevant to your jurisdiction.</p>
+      </div>
+    </div>
+
+    <div class="qa-item" role="listitem">
+      <button class="qa-item__header" aria-expanded="false" onclick="toggleQA(this)">
+        <span class="qa-item__question">Is there a minimum investment threshold?</span>
+        <span class="qa-item__icon" aria-hidden="true">
+          <svg width="24" height="24"><use href="/icons.svg#icon-chevron-down-24"/></svg>
+        </span>
+      </button>
+      <div class="qa-item__answer" role="region">
+        <p>There is no platform-wide minimum. Thresholds are set by individual deal leads and vary by opportunity. Some deals may require a minimum of $10,000 while others are open to any investment size above $1,000.</p>
+      </div>
+    </div>
+
+    <div class="qa-item" role="listitem">
+      <button class="qa-item__header" aria-expanded="false" onclick="toggleQA(this)">
+        <span class="qa-item__question">How are returns distributed to investors?</span>
+        <span class="qa-item__icon" aria-hidden="true">
+          <svg width="24" height="24"><use href="/icons.svg#icon-chevron-down-24"/></svg>
+        </span>
+      </button>
+      <div class="qa-item__answer" role="region">
+        <p>Returns are distributed directly to your registered bank account or wallet within the timeframe specified in each deal's documentation. Floww handles all distribution waterfall calculations automatically, ensuring accurate and timely payments.</p>
+      </div>
+    </div>
+
+    <div class="qa-item" role="listitem">
+      <button class="qa-item__header" aria-expanded="false" onclick="toggleQA(this)">
+        <span class="qa-item__question">What compliance and regulatory support does Floww provide?</span>
+        <span class="qa-item__icon" aria-hidden="true">
+          <svg width="24" height="24"><use href="/icons.svg#icon-chevron-down-24"/></svg>
+        </span>
+      </button>
+      <div class="qa-item__answer" role="region">
+        <p>Floww operates under a registered broker-dealer framework and provides built-in KYC/AML checks, investor accreditation verification, and automated regulatory reporting. Our compliance team stays current with evolving regulations so you don't have to.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleQA(btn) {
+      const item = btn.closest('.qa-item');
+      const isOpen = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen);
+    }
+  </script>
+
+</body>
+</html>

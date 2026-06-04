@@ -1,0 +1,170 @@
+/* ============================================================
+   FlowwBD Design Tokens
+   Generated from Figma: FlowwBD-Website
+   Sources: nodes 4342:108019 (dark) · 21203:72406 (light/dark)
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   :root — Primitives (always on) + Light-mode semantic tokens
+   ------------------------------------------------------------ */
+:root {
+  /* --- Primitive: Brand colours --- */
+  --color-brand-primary: #bcaa43;
+  --color-brand-primary-subtle: #ab9b3d1a;
+  --color-brand-primary-border: #ab9b3d4d;
+  --color-brand-primary-border-subtle: #ab9b3d1a;
+  --color-startups: #fabe28;
+  --color-success-main: #077f5b;
+  --color-success-subtle: #d9f3e5;
+
+  /* --- Primitive: Absolute colours --- */
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* --- Font families --- */
+  --font-family-display: "F37 Wicklow Trial", serif;
+  --font-family-body: "Inter", sans-serif;
+
+  /* --- Font weights --- */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+
+  /* --- Font sizes --- */
+  --font-size-h1: 72px;
+  --font-size-h3: 52px;
+  --font-size-h4: 40px;
+  --font-size-h5: 32px;
+  --font-size-body-lg: 20px;
+  --font-size-body-md: 16px;
+  --font-size-body-sm: 14px;
+  --font-size-caption: 12px;
+
+  /* --- Line heights --- */
+  --line-height-h1: 64px;
+  --line-height-h3: 40px;
+  --line-height-h4: 36px;
+  --line-height-h5: 28px;
+  --line-height-body-lg: 28px;
+  --line-height-body-md: 24px;
+  --line-height-body-sm: 20px;
+  --line-height-caption: 16px;
+
+  /* --- Spacing / sizing --- */
+  --spacing-0: 0px;
+  --spacing-0-5: 2px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-16: 64px;
+  --spacing-32: 128px;
+
+  /* --- Radius --- */
+  --radius-base: 4px;
+
+  /* --- Input --- */
+  --input-height: 48px;
+  --input-px: 12px;
+  --input-py: 4px;
+  --input-gap: 8px;
+
+  /* --- Effects --- */
+  --blur-hard: 40px;
+  --bg-blur: 40px;
+
+  /* ---- Light-mode semantic tokens ---- */
+
+  /* Backgrounds */
+  --color-background-up-2: #ffffff;
+  --color-background-up-1: #f4f4f4;
+  --color-background-base: #eff0f0;
+  --color-background-down-1: #eaeaea;
+
+  /* Surfaces */
+  --color-surface-default-base: #ffffffb2;
+  --color-surface-default-base-hover: #ffffffcc;
+  --color-surface-default-subtle: #ffffff80;
+  --color-surface-default-subtle-hover: #ffffff99;
+  --color-surface-brand-subtle: #ab9b3d1a;
+
+  /* Text */
+  --color-text-base: #1b1d1e;
+  --color-text-subtle: #636a73;
+  --color-text-subtle-trans: #00000099;
+  --color-text-primary: #ab9b3d;
+
+  /* Icons */
+  --color-icon-base: #1b1d1e;
+  --color-icon-base-invert: #eff0f0;
+  --color-icon-subtle: #636a73;
+  --color-icon-primary: #ab9b3d;
+
+  /* Borders */
+  --color-border-base: #ffffffe5;
+  --color-border-subtle: #ffffffcc;
+  --color-border-subtle-2: #ffffff4d;
+  --color-border-brand-base: #ab9b3d4d;
+  --color-border-brand-subtle-2: #ab9b3d1a;
+}
+
+/* ------------------------------------------------------------
+   [data-theme='dark'] — Dark-mode semantic overrides
+   ------------------------------------------------------------ */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --color-background-up-2: #3f4144;
+  --color-background-up-1: #2e3032;
+  --color-background-base: #1b1d1e;
+  --color-background-down-1: #0f1011;
+
+  /* Surfaces */
+  --color-surface-default-base: #ffffff1a;
+  --color-surface-default-base-hover: #ffffff26;
+  --color-surface-default-subtle: #ffffff0d;
+  --color-surface-default-subtle-hover: #ffffff1a;
+  --color-surface-default-solid: #ffffff;
+  --color-surface-brand-subtle: #ab9b3d1a;
+
+  /* Text */
+  --color-text-base: #eff0f0;
+  --color-text-subtle: #bbbfc3;
+  --color-text-subtle-trans: #ffffff99;
+  --color-text-primary: #bcaa43;
+
+  /* Icons */
+  --color-icon-base: #eff0f0;
+  --color-icon-base-invert: #1b1d1e;
+  --color-icon-subtle: #bbbfc3;
+  --color-icon-subtle-trans: #ffffff99;
+  --color-icon-primary: #bcaa43;
+
+  /* Borders */
+  --color-border-base: #ffffff26;
+  --color-border-base-invert: #0000001a;
+  --color-border-subtle: #ffffff1a;
+  --color-border-subtle-2: #ffffff0d;
+  --color-border-brand-base: #ab9b3d4d;
+  --color-border-brand-subtle-2: #ab9b3d1a;
+}
+
+/* ------------------------------------------------------------
+   Typography reference
+   ------------------------------------------------------------ */
+/*
+  H1           : var(--font-family-display) / 500 / 72px / 64px lh
+  H3           : var(--font-family-display) / 500 / 52px / 40px lh
+  H4           : var(--font-family-display) / 500 / 40px / 36px lh
+  H4 Italic    : var(--font-family-display) / 500 italic / 40px / 36px lh
+  H5           : var(--font-family-display) / 500 / 32px / 28px lh
+  Body LG      : var(--font-family-body)    / 400 / 20px / 28px lh
+  Body LG Bold : var(--font-family-body)    / 700 / 20px / 28px lh
+  Body MD      : var(--font-family-body)    / 400 / 16px / 24px lh
+  Body MD Med  : var(--font-family-body)    / 500 / 16px / 24px lh
+  Body MD Bold : var(--font-family-body)    / 700 / 16px / 24px lh
+  Body SM      : var(--font-family-body)    / 400 / 12px / 16px lh
+  Body SM Med  : var(--font-family-body)    / 500 / 14px / 20px lh
+  Body SM Bold : var(--font-family-body)    / 700 / 12px / 16px lh
+  Caption      : var(--font-family-body)    / 400 / 12px / 16px lh
+  Ops          : var(--font-family-body)    / 500 / 12px / 16px lh
+*/

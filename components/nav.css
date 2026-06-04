@@ -1,0 +1,248 @@
+/* ============================================================
+   Navigation Component
+   Desktop: full-width glass pill — logo | nav items | CTA
+   Mobile:  compact pill — logo | CTA | hamburger → drawer
+   Collapses below 960px
+   ============================================================ */
+
+/* ---- Outer wrapper (sticky header) ---- */
+.nav-wrapper {
+  position: sticky;
+  top: 12px;
+  z-index: 100;
+  padding: 0 24px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* ---- The pill bar ---- */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 99px;
+  border: 1px solid var(--color-border-subtle);
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.10), rgba(255,255,255,0.10)),
+    linear-gradient(90deg, rgba(0,0,0,0.10),       rgba(0,0,0,0.10));
+  backdrop-filter: blur(var(--bg-blur));
+  -webkit-backdrop-filter: blur(var(--bg-blur));
+
+  /* Desktop padding */
+  padding: 8px 8px 8px 32px;
+  gap: 0;
+}
+
+/* ---- Logo ---- */
+.nav__logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: var(--color-icon-base);
+}
+
+.nav__logo img {
+  height: 12px;
+  width: auto;
+}
+
+
+/* ---- Desktop nav items ---- */
+.nav__items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 56px;
+  flex: 1;
+}
+
+.nav__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px 0 12px;
+  border-radius: 99px;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+  color: var(--color-text-base);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.nav__item:hover {
+  background: var(--color-surface-default-subtle);
+}
+
+.nav__item.is-active {
+  background: var(--color-surface-default-base);
+}
+
+/* ---- Desktop CTA ---- */
+.nav__cta {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ---- Toggle button (plus / close) ---- */
+.nav__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 99px;
+  background: var(--color-surface-default-base);
+  border: none;
+  cursor: pointer;
+  color: var(--color-icon-base);
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.nav__toggle:hover {
+  background: var(--color-surface-default-base-hover);
+}
+
+/* Plus icon — two bars, whole icon rotates */
+.nav__toggle-icon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav__toggle .bar {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transform-origin: center;
+}
+
+.nav__toggle .bar:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg); }
+.nav__toggle .bar:nth-child(2) { transform: translate(-50%, -50%) rotate(90deg); }
+
+/* Open state → spin the whole icon 45deg */
+.nav-mobile-wrapper[aria-expanded="true"] .nav__toggle-icon {
+  transform: rotate(45deg);
+}
+
+/* Mobile CTA (separate smaller button, hidden on desktop) */
+.nav__cta-mobile {
+  display: none;
+  flex-shrink: 0;
+}
+
+/* ---- Mobile drawer ---- */
+.nav__drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  padding: 0 8px;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              padding 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav__drawer.is-open {
+  max-height: 400px;
+  opacity: 1;
+  padding: 12px 8px;
+}
+
+.nav__drawer-item {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  color: var(--color-text-base);
+  text-decoration: none;
+  transition: background 0.15s ease;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.nav__drawer-item:hover {
+  background: var(--color-surface-default-subtle);
+}
+
+.nav__drawer-divider {
+  height: 1px;
+  background: var(--color-border-subtle-2);
+  margin: 4px 8px;
+}
+
+/* ---- Mobile layout ---- */
+.nav-mobile-wrapper {
+  display: none; /* shown via media query */
+  flex-direction: column;
+  width: 100%;
+  border-radius: 99px;
+  border: 1px solid var(--color-border-subtle);
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.10), rgba(255,255,255,0.10)),
+    linear-gradient(90deg, rgba(0,0,0,0.12), rgba(0,0,0,0.12));
+  backdrop-filter: blur(var(--bg-blur));
+  -webkit-backdrop-filter: blur(var(--bg-blur));
+  overflow: hidden;
+  /* Snap to 12px instantly on open; delay snap back to pill until drawer has collapsed */
+  transition: border-radius 0s 0.35s;
+}
+
+.nav-mobile-wrapper.is-open {
+  border-radius: 26px;
+  transition: border-radius 0s 0s;
+}
+
+.nav-mobile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 24px;
+}
+
+/* ---- Responsive breakpoint ---- */
+@media (max-width: 960px) {
+  /* Hide desktop nav */
+  .nav {
+    display: none;
+  }
+
+  /* Show mobile nav */
+  .nav-mobile-wrapper {
+    display: flex;
+  }
+}
+
+@media (min-width: 961px) {
+  /* Ensure mobile nav hidden on desktop */
+  .nav-mobile-wrapper {
+    display: none;
+  }
+}

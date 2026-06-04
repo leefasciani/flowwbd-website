@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PONT Capital — The BD Built for Both Sides of the Atlantic</title>
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="components/button.css" />
+  <link rel="stylesheet" href="components/label.css" />
+  <link rel="stylesheet" href="components/card.css" />
+  <link rel="stylesheet" href="components/nav.css" />
+  <link rel="stylesheet" href="components/title.css" />
+  <link rel="stylesheet" href="components/form.css" />
+  <link rel="stylesheet" href="components/footer.css" />
+  <link rel="stylesheet" href="components/table.css" />
+  <link rel="stylesheet" href="components/group-card.css" />
+  <link rel="stylesheet" href="page.css" />
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────────────────────── -->
+<div class="nav-wrapper">
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a class="nav__logo" href="/" aria-label="PONT Capital home">
+      <svg width="100" height="16"><use href="/icons.svg#logo-floww"/></svg>
+    </a>
+    <div class="nav__items" data-render="navLinks"></div>
+    <a class="btn btn--primary btn--lg nav__cta" data-c="nav.cta.label" href="#apply"></a>
+  </nav>
+  <div class="nav-mobile-wrapper" id="mobile-nav" aria-expanded="false">
+    <div class="nav-mobile-bar">
+      <a class="nav__logo" href="/" aria-label="PONT Capital home">
+        <svg width="100" height="16"><use href="/icons.svg#logo-floww"/></svg>
+      </a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a class="btn btn--primary btn--md" data-c="nav.cta.label" href="#apply"></a>
+        <button class="nav__toggle" id="nav-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Toggle menu">
+          <span class="nav__toggle-icon"><span class="bar"></span><span class="bar"></span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav__drawer" id="nav-drawer" role="menu" data-render="navDrawer"></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ── HERO ──────────────────────────────────────────────── -->
+<section class="hero section" aria-label="Hero">
+  <div class="hero__bg" style="background-image:url('/images/img_hero.png');background-size:cover;background-position:center top;"></div>
+  <div class="hero__content">
+    <div class="hero__label">
+      <div class="label label--gold label--lg"><p class="label__text" data-c="hero.label"></p></div>
+    </div>
+    <h1 class="hero__title">
+      <span class="hero__title-light"  data-c="hero.titleLight"></span><span class="hero__title-italic" data-c="hero.titleItalic"></span><br>
+      <span class="hero__title-light"  data-c="hero.titleLight2"></span>
+    </h1>
+    <p class="hero__description" data-c="hero.description"></p>
+    <div class="hero__ctas" data-render="heroCtas"></div>
+  </div>
+  <div class="hero__strip" data-render="heroStats"></div>
+</section>
+
+<!-- ── WHO WE SERVE ──────────────────────────────────────── -->
+<section id="who-we-serve" class="section" style="padding:88px 0;">
+  <div class="container">
+    <div class="title-block title-block--left" style="padding-top:0;padding-bottom:40px;">
+      <div class="title-block__text">
+        <div class="title-block__title">
+          <p class="title-block__title-italic" data-c="whoWeServe.titleItalic"></p>
+          <p class="title-block__title-base"   data-c="whoWeServe.titleBase"></p>
+        </div>
+        <p class="title-block__description" data-c="whoWeServe.description"></p>
+      </div>
+    </div>
+    <div class="cards-3col" data-render="whoWeServeCards"></div>
+  </div>
+</section>
+
+<!-- ── WHY PONT ───────────────────────────────────────────── -->
+<section class="section" style="padding:88px 0;border-top:1px solid var(--color-border-subtle-2);">
+  <div class="container">
+    <div class="title-block title-block--left" style="padding-top:0;padding-bottom:40px;">
+      <div class="title-block__text">
+        <p class="title-block__eyebrow" data-c="whyPont.eyebrow"></p>
+        <div class="title-block__title">
+          <p class="title-block__title-italic" data-c="whyPont.titleItalic"></p>
+          <p class="title-block__title-base"   data-c="whyPont.titleBase"></p>
+        </div>
+        <p class="title-block__description" data-c="whyPont.description"></p>
+      </div>
+    </div>
+    <div class="cards-2x2" data-render="whyPontCards"></div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIAL ───────────────────────────────────────── -->
+<section class="section" style="padding:88px 0;border-top:1px solid var(--color-border-subtle-2);">
+  <div class="container">
+    <div class="testimonial">
+      <p class="testimonial__quote" data-c="testimonial.quote"></p>
+      <div class="testimonial__author">
+        <div>
+          <p class="testimonial__name" data-c="testimonial.name"></p>
+          <p class="testimonial__role" data-c="testimonial.role"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GROUP CARD ────────────────────────────────────────── -->
+<section class="section" style="padding:88px 0;border-top:1px solid var(--color-border-subtle-2);">
+  <div class="container">
+    <div class="group-card">
+
+      <div class="group-card__content">
+        <div class="group-card__header">
+          <div class="group-card__title">
+            <p class="group-card__title-italic">Infrastructure Built</p>
+            <p class="group-card__title-base">for the Long Term.</p>
+          </div>
+        </div>
+        <p class="group-card__description">PONT Capital is backed by FlowwMarkets. A regulated entity with FCA authorisation and FINRA registration. Part of a broader group built for global capital markets.</p>
+
+        <div class="group-card__propositions" id="group-propositions"></div>
+      </div>
+
+      <div class="group-card__visual">
+        <img class="group-card__image" id="group-card-image" src="" alt="" />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── 3 STEPS ───────────────────────────────────────────── -->
+<section class="section" style="padding:88px 0;border-top:1px solid var(--color-border-subtle-2);">
+  <div class="container">
+    <div class="title-block title-block--left" style="padding-top:0;padding-bottom:40px;">
+      <div class="title-block__text">
+        <div class="title-block__title">
+          <p class="title-block__title-italic" data-c="steps.titleItalic"></p>
+          <p class="title-block__title-base"   data-c="steps.titleBase"></p>
+        </div>
+        <p class="title-block__description" data-c="steps.description"></p>
+      </div>
+    </div>
+    <div class="cards-3col" data-render="stepsCards"></div>
+  </div>
+</section>
+
+<!-- ── PLATFORM ──────────────────────────────────────────── -->
+<section id="platform" class="section" style="padding:88px 0;border-top:1px solid var(--color-border-subtle-2);">
+  <div class="container">
+    <div class="title-block title-block--left" style="padding-top:0;padding-bottom:40px;">
+      <div class="title-block__text">
+        <div class="title-block__title">
+          <p class="title-block__title-italic" data-c="platform.titleItalic"></p>
+          <p class="title-block__title-base"   data-c="platform.titleBase"></p>
+        </div>
+        <p class="title-block__description" data-c="platform.description"></p>
+      </div>
+    </div>
+    <div class="cards-3col" data-render="platformCards"></div>
+  </div>
+</section>
+
+<!-- ── MEMBERSHIP ────────────────────────────────────────── -->
+<section id="membership" class="section" style="padding:88px 0;border-top:1px solid var(--color-border-subtle-2);">
+  <div class="container">
+    <div class="title-block title-block--left" style="padding-top:0;padding-bottom:40px;">
+      <div class="title-block__text">
+        <p class="title-block__eyebrow" data-c="membership.eyebrow"></p>
+        <div class="title-block__title">
+          <p class="title-block__title-italic" data-c="membership.titleItalic"></p>
+          <p class="title-block__title-base"   data-c="membership.titleBase"></p>
+        </div>
+        <p class="title-block__description" data-c="membership.description"></p>
+      </div>
+    </div>
+    <div class="compare-layout" style="margin-bottom:40px;" data-render="compareCards"></div>
+    <div style="margin-top:80px;">
+      <div class="title-block title-block--left" style="padding:0 0 32px;">
+        <div class="title-block__text">
+          <div class="title-block__title">
+            <p class="title-block__title-italic" data-c="membership.dealEconomics.titleItalic"></p>
+            <p class="title-block__title-base"   data-c="membership.dealEconomics.titleBase"></p>
+          </div>
+          <p class="title-block__description" style="font-size:var(--font-size-body-md);line-height:var(--line-height-body-md);" data-c="membership.dealEconomics.description"></p>
+        </div>
+      </div>
+      <table class="comp-table" data-render="compTable"></table>
+    </div>
+  </div>
+</section>
+
+<!-- ── LEAD CAPTURE ──────────────────────────────────────── -->
+<section id="apply" class="section" style="padding:88px 0;border-top:1px solid var(--color-border-subtle-2);">
+  <div class="container">
+    <div class="lead-capture-layout">
+      <div class="title-block title-block--left" style="padding:0;">
+        <div class="title-block__text">
+          <p class="title-block__eyebrow" data-c="leadCapture.eyebrow"></p>
+          <div class="title-block__title">
+            <p class="title-block__title-italic" data-c="leadCapture.titleItalic"></p>
+            <p class="title-block__title-base"   data-c="leadCapture.titleBase"></p>
+          </div>
+          <p class="title-block__description" data-c="leadCapture.description"></p>
+        </div>
+      </div>
+      <form class="lead-form" novalidate style="padding:0;" data-render="leadForm"></form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer class="footer footer--default" role="contentinfo">
+  <div class="footer__inner">
+    <nav class="footer__nav" aria-label="Footer navigation">
+      <a class="footer__logo" href="/" aria-label="PONT Capital home">
+        <svg width="100" height="16"><use href="/icons.svg#logo-floww"/></svg>
+      </a>
+      <div class="footer__cols" data-render="footerCols"></div>
+    </nav>
+    <hr class="footer__divider">
+    <p class="footer__legal" data-c="footer.legal"></p>
+  </div>
+</footer>
+
+<!-- ── Content + Render ──────────────────────────────────── -->
+<script src="content.js"></script>
+<script>
+
+// ── Helpers ─────────────────────────────────────────────────
+
+function get(path) {
+  return path.split('.').reduce((o, k) => (o != null ? o[k] : undefined), content);
+}
+
+function icon(id, size = 24) {
+  return `<svg width="${size}" height="${size}"><use href="/icons.svg#${id}"/></svg>`;
+}
+
+function btn(label, href, style = 'primary', size = 'lg') {
+  return `<a class="btn btn--${style} btn--${size}" href="${href}">${label}</a>`;
+}
+
+// ── Text injection ───────────────────────────────────────────
+
+document.querySelectorAll('[data-c]').forEach(el => {
+  const val = get(el.dataset.c);
+  if (val !== undefined) el.innerHTML = val;
+});
+
+// ── Nav links ───────────────────────────────────────────────
+
+document.querySelector('[data-render="navLinks"]').innerHTML =
+  content.nav.links.map(l =>
+    `<a class="nav__item" href="${l.href}">${l.label}</a>`
+  ).join('');
+
+document.querySelector('[data-render="navDrawer"]').innerHTML =
+  content.nav.links.map(l =>
+    `<a class="nav__drawer-item" href="${l.href}" role="menuitem">${l.label}</a>`
+  ).join('') +
+  `<div class="nav__drawer-divider"></div>
+   <a class="nav__drawer-item" href="${content.nav.cta.href}" role="menuitem" style="color:var(--color-text-primary)">${content.nav.cta.label} →</a>`;
+
+// ── Hero CTAs ────────────────────────────────────────────────
+
+document.querySelector('[data-render="heroCtas"]').innerHTML =
+  content.hero.ctas.map(c =>
+    `<a class="btn btn--${c.style} btn--lg" href="${c.href}">${c.label}</a>`
+  ).join('');
+
+// ── Hero Stats ───────────────────────────────────────────────
+
+document.querySelector('[data-render="heroStats"]').innerHTML =
+  content.hero.stats.map(s => `
+    <div class="hero__stat">
+      <div class="hero__stat-icon" style="${s.icon ? 'display:flex' : ''}">
+        ${s.emoji ? s.emoji : icon(s.icon, 32)}
+      </div>
+      <p class="hero__stat-value">${s.value}</p>
+      <p class="hero__stat-label">${s.label}</p>
+    </div>`
+  ).join('');
+
+// ── SM v2 cards (Who We Serve) ───────────────────────────────
+
+document.querySelector('[data-render="whoWeServeCards"]').innerHTML =
+  content.whoWeServe.cards.map(c => `
+    <div class="card card--vertical card--sm-v2">
+      <div class="card__image"><img src="${c.image}" alt="${c.imageAlt}"/></div>
+      <div class="card__body">
+        <div class="card__text-block">
+          <div class="card__header">
+            <p class="card__eyebrow">${c.eyebrow}</p>
+            <p class="card__title">${c.title}</p>
+          </div>
+          <p class="card__description">${c.description}</p>
+        </div>
+      </div>
+      <div class="card__footer" style="border-top:none;padding-top:16px;">
+        ${btn(c.ctaLabel, c.ctaHref, 'secondary', 'lg')}
+      </div>
+    </div>`
+  ).join('');
+
+// ── 2×2 MD cards (Why PONT) ──────────────────────────────────
+
+document.querySelector('[data-render="whyPontCards"]').innerHTML =
+  content.whyPont.cards.map(c => `
+    <div class="card card--vertical card--md card--bg">
+      <div class="card__image"><img src="${c.image}" alt="${c.imageAlt}"/></div>
+      <div class="card__body">
+        <div class="card__text-block">
+          <div class="card__header">
+            <p class="card__eyebrow">${c.eyebrow}</p>
+            <p class="card__title">${c.title}</p>
+          </div>
+          <p class="card__description">${c.description}</p>
+        </div>
+      </div>
+      <div class="card__footer">${btn(c.ctaLabel, c.ctaHref, 'link')}</div>
+    </div>`
+  ).join('');
+
+// ── Steps ────────────────────────────────────────────────────
+
+document.querySelector('[data-render="stepsCards"]').innerHTML =
+  content.steps.items.map(s => `
+    <div style="display:flex;flex-direction:column;">
+      <p class="step-number">${s.number}</p>
+      <div class="card card--xs card--no-bg" style="padding:0;">
+        <div class="card__content">
+          <p class="card__title" style="font-size:var(--font-size-body-lg);line-height:var(--line-height-body-lg);font-weight:var(--font-weight-medium);">${s.title}</p>
+          <p class="card__description">${s.description}</p>
+        </div>
+      </div>
+    </div>`
+  ).join('');
+
+// ── MD cards (Platform) ──────────────────────────────────────
+
+document.querySelector('[data-render="platformCards"]').innerHTML =
+  content.platform.cards.map(c => `
+    <div class="card card--vertical card--md card--bg">
+      <div class="card__image"><img src="${c.image}" alt="${c.imageAlt}"/></div>
+      <div class="card__body">
+        <div class="card__text-block">
+          <div class="card__header">
+            <p class="card__eyebrow">${c.eyebrow}</p>
+            <p class="card__title">${c.title}</p>
+          </div>
+          <p class="card__description">${c.description}</p>
+        </div>
+      </div>
+      <div class="card__footer">${btn(c.ctaLabel, c.ctaHref, 'link')}</div>
+    </div>`
+  ).join('');
+
+// ── Compare cards ────────────────────────────────────────────
+
+document.querySelector('[data-render="compareCards"]').innerHTML =
+  content.membership.compareCards.map(c => `
+    <div class="card card--compare card--compare-${c.cardStyle}">
+      <div class="card__compare-body">
+        <div class="card__compare-text">
+          <div class="card__compare-header">
+            <span class="card__picto" style="color:var(--color-text-primary)">${icon(c.icon, 48)}</span>
+            <p class="card__category">${c.category}</p>
+          </div>
+          <p class="card__value">${c.value}</p>
+          <p class="card__compare-description">${c.description.replace(/\n/g, '<br>')}</p>
+        </div>
+        <div class="card__compare-footer">
+          <div class="label label--${c.labelStyle} label--lg"><p class="label__text">${c.labelText}</p></div>
+        </div>
+      </div>
+    </div>`
+  ).join('');
+
+// ── Comparison table ─────────────────────────────────────────
+
+const { tableRows, tableHeaders } = content.membership;
+document.querySelector('[data-render="compTable"]').innerHTML = `
+  <thead>
+    <tr>
+      <th class="col-label" scope="col"></th>
+      <th class="col-value" scope="col">${tableHeaders.yourBD}</th>
+      <th class="col-value" scope="col">${tableHeaders.pont}</th>
+    </tr>
+  </thead>
+  <tbody>
+    ${tableRows.map(r => `
+      <tr${r.isTotal ? ' class="row--total"' : ''}>
+        <td class="col-label">${r.label}</td>
+        <td class="col-value">${r.yourBD}</td>
+        <td class="col-value">${r.pont}</td>
+      </tr>`).join('')}
+  </tbody>`;
+
+// ── Lead capture form ────────────────────────────────────────
+
+const { fields, submitLabel } = content.leadCapture;
+const pairs = [];
+for (let i = 0; i < fields.length; i += 2) {
+  if (fields[i + 1]) {
+    pairs.push([fields[i], fields[i + 1]]);
+  } else {
+    pairs.push([fields[i]]);
+  }
+}
+
+document.querySelector('[data-render="leadForm"]').innerHTML =
+  pairs.map(pair =>
+    pair.length === 2
+      ? `<div class="form-row">${pair.map(f => `
+          <div class="form-field">
+            <label class="form-field__label" for="${f.id}">${f.label}</label>
+            <input class="form-field__input" id="${f.id}" type="${f.type}" placeholder="${f.placeholder}" autocomplete="${f.autocomplete}"/>
+          </div>`).join('')}</div>`
+      : `<div class="form-field">
+          <label class="form-field__label" for="${pair[0].id}">${pair[0].label}</label>
+          <input class="form-field__input" id="${pair[0].id}" type="${pair[0].type}" placeholder="${pair[0].placeholder}" autocomplete="${pair[0].autocomplete}"/>
+        </div>`
+  ).join('') +
+  `<div class="form-submit"><button class="btn btn--primary btn--xl" type="submit" style="width:100%;">${submitLabel}</button></div>`;
+
+// ── Footer columns ───────────────────────────────────────────
+
+document.querySelector('[data-render="footerCols"]').innerHTML =
+  content.footer.cols.map(col => `
+    <div class="footer__col">
+      <p class="footer__col-heading">${col.heading}</p>
+      <div class="footer__col-links">
+        ${col.links.map(l => `<a class="footer__link" href="#">${l}</a>`).join('')}
+      </div>
+    </div>`
+  ).join('');
+
+// ── Nav toggle ───────────────────────────────────────────────
+
+const toggle    = document.getElementById('nav-toggle');
+const drawer    = document.getElementById('nav-drawer');
+const mobileNav = document.getElementById('mobile-nav');
+
+function openNav()  { mobileNav.classList.add('is-open');    drawer.classList.add('is-open');    toggle.setAttribute('aria-expanded','true');  mobileNav.setAttribute('aria-expanded','true');  }
+function closeNav() { mobileNav.classList.remove('is-open'); drawer.classList.remove('is-open'); toggle.setAttribute('aria-expanded','false'); mobileNav.setAttribute('aria-expanded','false'); }
+
+toggle.addEventListener('click', e => { e.stopPropagation(); drawer.classList.contains('is-open') ? closeNav() : openNav(); });
+document.addEventListener('click', e => { if (!mobileNav.contains(e.target)) closeNav(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+
+// ── Group card image ─────────────────────────────────────────
+
+const gcImg = document.getElementById('group-card-image');
+if (gcImg && content.groupCard.image) gcImg.src = content.groupCard.image;
+
+// ── Group card propositions ───────────────────────────────────
+
+document.getElementById('group-propositions').innerHTML =
+  content.groupCard.propositions.map((p, i) => `
+    <div class="group-prop" id="group-prop-${i}">
+      <button class="group-prop__trigger" aria-expanded="false">
+        <span class="group-prop__label">
+          <strong>${p.name}</strong> &ndash;&nbsp;<span class="group-prop__category">${p.category}</span>
+        </span>
+        <svg class="group-prop__icon" viewBox="0 0 24 24" fill="none">
+          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="group-prop__body">
+        <div class="group-prop__body-inner">
+          <p>${p.description}</p>
+          <div class="group-prop__links">
+            ${p.links.map(l => `<a class="group-prop__link" href="${l.href}">${l.label}</a>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`
+  ).join('');
+
+document.querySelectorAll('.group-prop__trigger').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const prop   = btn.closest('.group-prop');
+    const isOpen = prop.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', isOpen);
+  });
+});
+
+// ── Smooth scroll ────────────────────────────────────────────
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); closeNav(); }
+  });
+});
+
+</script>
+</body>
+</html>
